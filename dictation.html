@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber-Dictation Hub</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cyan: #00f3ff;
+            --magenta: #ff00ea;
+            --bg-color: #f0f4f8;
+            --panel-bg: rgba(255, 255, 255, 0.65);
+        }
+
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background-color: var(--bg-color);
+            /* Светлая кибер-сетка */
+            background-image: 
+                linear-gradient(rgba(0, 243, 255, 0.15) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 243, 255, 0.15) 1px, transparent 1px);
+            background-size: 30px 30px;
+            color: #1a202c;
+            overflow-x: hidden;
+        }
+
+        /* Стеклянные панели с неоновым свечением */
+        .cyber-panel {
+            background: var(--panel-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 243, 255, 0.4);
+            border-radius: 12px;
+            box-shadow: 
+                0 4px 6px rgba(0, 0, 0, 0.05),
+                0 0 20px rgba(0, 243, 255, 0.15),
+                inset 0 0 15px rgba(255, 0, 234, 0.05);
+            position: relative;
+        }
+        
+        .cyber-panel::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, var(--cyan), var(--magenta));
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+        }
+
+        /* Заголовки */
+        .neon-text {
+            color: #2d3748;
+            text-shadow: 2px 2px 4px rgba(0, 243, 255, 0.3), -1px -1px 4px rgba(255, 0, 234, 0.3);
+        }
+
+        /* Кибер-кнопки */
+        .cyber-btn {
+            background: linear-gradient(45deg, #ffffff, #f0f4f8);
+            border: 1px solid var(--cyan);
+            color: #2d3748;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cyber-btn:hover {
+            box-shadow: 0 0 15px var(--cyan), 0 0 15px var(--magenta);
+            border-color: var(--magenta);
+            transform: translateY(-2px);
+        }
+
+        .cyber-btn:active {
+            transform: translateY(1px);
+        }
+
+        .cyber-btn-reset {
+            border-color: #ff4757;
+            box-shadow: 0 0 10px rgba(255, 71, 87, 0.2);
+        }
+        
+        .cyber-btn-reset:hover {
+            box-shadow: 0 0 15px rgba(255, 71, 87, 0.6);
+            border-color: #ff4757;
+        }
+
+        /* Ползунок */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: var(--cyan);
+            box-shadow: 0 0 10px var(--cyan);
+            cursor: pointer;
+            margin-top: -8px;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: rgba(0, 243, 255, 0.3);
+            border-radius: 2px;
+        }
+
+        /* Радио кнопки и чекбоксы */
+        .cyber-radio {
+            accent-color: var(--magenta);
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Поле ввода */
+        .cyber-input {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(0, 243, 255, 0.5);
+            transition: all 0.3s;
+        }
+        .cyber-input:focus {
+            outline: none;
+            border-color: var(--magenta);
+            box-shadow: 0 0 12px rgba(255, 0, 234, 0.2);
+        }
+
+        /* Анимация появления текста */
+        @keyframes textPop {
+            0% { transform: scale(0.95); opacity: 0; text-shadow: 0 0 20px var(--cyan); }
+            50% { transform: scale(1.02); text-shadow: 0 0 10px var(--magenta); }
+            100% { transform: scale(1); opacity: 1; text-shadow: none; }
+        }
+        .text-animate {
+            animation: textPop 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+        /* Прогресс бар */
+        .progress-track {
+            background: rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            background: linear-gradient(90deg, var(--cyan), var(--magenta));
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+            transition: width 0.3s ease-out;
+        }
+
+        /* Индикатор режима мануал */
+        .blink {
+            animation: blinker 1.5s linear infinite;
+        }
+        @keyframes blinker {
+            50% { opacity: 0.3; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col p-4 md:p-8">
+
+    <div class="max-w-4xl w-full mx-auto flex-grow flex flex-col gap-6 relative z-10">
+        
+        <!-- Заголовок -->
+        <header class="text-center mb-4">
+            <h1 class="text-4xl md:text-5xl font-extrabold neon-text uppercase tracking-wider">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 to-fuchsia-500">Auto</span>Scriber
+            </h1>
+            <p class="text-gray-500 mt-2 text-sm tracking-widest font-bold">СИСТЕМА СКОРОСТНОГО ПЕРЕНОСА ТЕКСТА</p>
+        </header>
+
+        <!-- Экран 1: Настройки и Ввод -->
+        <main id="setupScreen" class="cyber-panel p-6 md:p-8 flex flex-col gap-6">
+            
+            <div class="flex flex-col gap-2">
+                <label for="sourceText" class="font-bold text-gray-700 text-lg flex items-center gap-2">
+                    <svg class="w-5 h-5 text-cyan-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    Исходный текст
+                </label>
+                <textarea id="sourceText" rows="6" class="cyber-input w-full p-4 rounded-lg resize-y text-gray-800 font-mono text-sm md:text-base placeholder-gray-400" placeholder="Вставьте ваш огромный текст сюда..."></textarea>
+                <div id="errorMessage" class="text-red-500 text-sm hidden font-bold mt-1">⚠️ Текст не может быть пустым.</div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 bg-white bg-opacity-40 p-6 rounded-xl border border-gray-200 shadow-inner">
+                
+                <!-- Настройка объема -->
+                <div class="flex flex-col gap-4">
+                    <h3 class="font-bold text-gray-700 text-lg border-b border-cyan-200 pb-2">Объем выдачи</h3>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-bold text-gray-500">Кол-во слов за раз:</span>
+                        <span id="chunkValueDisplay" class="text-2xl font-extrabold text-fuchsia-600 drop-shadow-sm">2</span>
+                    </div>
+                    <input type="range" id="chunkSize" min="1" max="5" value="2" class="w-full mt-2">
+                    <div class="flex justify-between text-xs text-gray-400 font-bold mt-1">
+                        <span>1</span>
+                        <span>2</span>
+                        <span>3</span>
+                        <span>4</span>
+                        <span>5</span>
+                    </div>
+                </div>
+
+                <!-- Настройка режима -->
+                <div class="flex flex-col gap-4">
+                    <h3 class="font-bold text-gray-700 text-lg border-b border-cyan-200 pb-2">Режим работы</h3>
+                    
+                    <label class="flex items-center gap-3 cursor-pointer p-2 rounded hover:bg-white hover:bg-opacity-50 transition">
+                        <input type="radio" name="mode" id="modeManual" value="manual" checked class="cyber-radio">
+                        <span class="font-bold text-gray-700 flex-grow">Режим 1: По клику</span>
+                        <span class="text-xs bg-cyan-100 text-cyan-800 px-2 py-1 rounded font-bold">Любая клавиша</span>
+                    </label>
+
+                    <label class="flex items-center gap-3 cursor-pointer p-2 rounded hover:bg-white hover:bg-opacity-50 transition">
+                        <input type="radio" name="mode" id="modeAuto" value="auto" class="cyber-radio">
+                        <span class="font-bold text-gray-700 flex-grow">Режим 2: По таймеру</span>
+                        <span class="text-xs bg-fuchsia-100 text-fuchsia-800 px-2 py-1 rounded font-bold">Автоматически</span>
+                    </label>
+
+                    <!-- Настройки таймера (скрыты по умолчанию) -->
+                    <div id="timerSettings" class="hidden pl-8 pt-2 transition-all duration-300">
+                        <label class="flex items-center gap-3">
+                            <span class="text-sm font-bold text-gray-600">Интервал (сек):</span>
+                            <input type="number" id="timerValue" min="1" max="60" value="3" class="cyber-input w-20 p-2 rounded text-center font-bold">
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <button id="startBtn" class="cyber-btn w-full py-4 rounded-xl text-xl mt-4 flex items-center justify-center gap-2">
+                <svg class="w-6 h-6 text-fuchsia-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                Запуск системы
+            </button>
+        </main>
+
+        <!-- Экран 2: Активный диктант -->
+        <main id="activeScreen" class="hidden flex-grow flex flex-col relative h-full">
+            
+            <!-- Индикаторы сверху -->
+            <div class="flex justify-between items-center mb-4 px-2">
+                <div id="modeIndicator" class="text-sm font-bold px-3 py-1 rounded-full bg-cyan-100 border border-cyan-300 text-cyan-800 flex items-center gap-2 shadow-[0_0_10px_rgba(0,243,255,0.3)]">
+                    <span class="w-2 h-2 rounded-full bg-cyan-500 blink"></span>
+                    <span id="modeIndicatorText">Ожидание клика / клавиши</span>
+                </div>
+                
+                <button id="resetBtn" class="cyber-btn cyber-btn-reset px-4 py-2 rounded-lg text-sm flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Сброс
+                </button>
+            </div>
+
+            <!-- Главный дисплей слов -->
+            <div id="displayArea" class="cyber-panel flex-grow flex items-center justify-center p-8 md:p-12 cursor-pointer relative min-h-[400px] overflow-hidden">
+                
+                <!-- Кнопка Назад -->
+                <button id="prevBtn" class="absolute left-2 md:left-6 top-1/2 transform -translate-y-1/2 cyber-btn p-3 md:p-4 rounded-full z-20 text-cyan-600 hover:text-cyan-800 transition-transform hover:scale-110" title="Назад">
+                    <svg class="w-6 h-6 md:w-8 md:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M15 19l-7-7 7-7"></path></svg>
+                </button>
+
+                <div id="wordDisplay" class="text-4xl md:text-7xl lg:text-8xl font-black text-center text-gray-800 break-words w-full leading-tight drop-shadow-md px-14 md:px-24 z-10">
+                    <!-- Слова будут здесь -->
+                </div>
+
+                <!-- Кнопка Вперед -->
+                <button id="nextBtn" class="absolute right-2 md:right-6 top-1/2 transform -translate-y-1/2 cyber-btn p-3 md:p-4 rounded-full z-20 text-fuchsia-600 hover:text-fuchsia-800 transition-transform hover:scale-110" title="Вперед">
+                    <svg class="w-6 h-6 md:w-8 md:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"></path></svg>
+                </button>
+            </div>
+
+            <!-- Прогресс -->
+            <div class="mt-6 cyber-panel p-4 pb-5 flex flex-col gap-3">
+                <div class="flex justify-between items-end">
+                    <span class="text-gray-500 font-bold text-sm tracking-wider uppercase">Прогресс записи</span>
+                    <div class="text-right">
+                        <span id="percentText" class="text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 to-fuchsia-500">0.0%</span>
+                        <span id="wordsCountText" class="text-xs text-gray-400 font-bold ml-2">(0 / 0)</span>
+                    </div>
+                </div>
+                <div class="progress-track w-full h-4">
+                    <div id="progressBar" class="progress-fill h-full w-0"></div>
+                </div>
+            </div>
+        </main>
+        
+    </div>
+
+    <script>
+        // DOM Elements
+        const setupScreen = document.getElementById('setupScreen');
+        const activeScreen = document.getElementById('activeScreen');
+        const sourceText = document.getElementById('sourceText');
+        const errorMessage = document.getElementById('errorMessage');
+        const chunkSizeSlider = document.getElementById('chunkSize');
+        const chunkValueDisplay = document.getElementById('chunkValueDisplay');
+        const modeManual = document.getElementById('modeManual');
+        const modeAuto = document.getElementById('modeAuto');
+        const timerSettings = document.getElementById('timerSettings');
+        const timerValue = document.getElementById('timerValue');
+        
+        const startBtn = document.getElementById('startBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const displayArea = document.getElementById('displayArea');
+        const wordDisplay = document.getElementById('wordDisplay');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        
+        const progressBar = document.getElementById('progressBar');
+        const percentText = document.getElementById('percentText');
+        const wordsCountText = document.getElementById('wordsCountText');
+        const modeIndicatorText = document.getElementById('modeIndicatorText');
+        const modeIndicator = document.getElementById('modeIndicator');
+
+        // State Variables
+        let wordsArray = [];
+        let currentIndex = 0;
+        let activeChunkSize = 2;
+        let isPlaying = false;
+        let autoIntervalId = null;
+        let currentMode = 'manual';
+
+        // --- Event Listeners ---
+
+        // Обновление цифры на ползунке
+        chunkSizeSlider.addEventListener('input', (e) => {
+            chunkValueDisplay.innerText = e.target.value;
+        });
+
+        // Переключение режимов
+        const handleModeChange = () => {
+            if (modeAuto.checked) {
+                timerSettings.classList.remove('hidden');
+                timerSettings.classList.add('block');
+                currentMode = 'auto';
+            } else {
+                timerSettings.classList.add('hidden');
+                timerSettings.classList.remove('block');
+                currentMode = 'manual';
+            }
+        };
+        modeManual.addEventListener('change', handleModeChange);
+        modeAuto.addEventListener('change', handleModeChange);
+
+        // Старт
+        startBtn.addEventListener('click', () => {
+            const text = sourceText.value.trim();
+            if (!text) {
+                errorMessage.classList.remove('hidden');
+                sourceText.classList.add('border-red-500');
+                setTimeout(() => {
+                    errorMessage.classList.add('hidden');
+                    sourceText.classList.remove('border-red-500');
+                }, 3000);
+                return;
+            }
+
+            // Разбиваем текст по пробельным символам (учитывая переносы строк и табы)
+            wordsArray = text.split(/\s+/).filter(word => word.length > 0);
+            if (wordsArray.length === 0) return;
+
+            // Инициализация стейта
+            currentIndex = 0;
+            activeChunkSize = parseInt(chunkSizeSlider.value, 10);
+            isPlaying = true;
+
+            // Настройка UI индикаторов
+            if (currentMode === 'auto') {
+                modeIndicatorText.innerText = `Авто-режим (${timerValue.value} сек)`;
+                modeIndicator.className = 'text-sm font-bold px-3 py-1 rounded-full bg-fuchsia-100 border border-fuchsia-300 text-fuchsia-800 flex items-center gap-2 shadow-[0_0_10px_rgba(255,0,234,0.3)]';
+                modeIndicator.querySelector('span').classList.remove('bg-cyan-500');
+                modeIndicator.querySelector('span').classList.add('bg-fuchsia-500');
+            } else {
+                modeIndicatorText.innerText = 'Нажмите любую клавишу или кликните';
+                modeIndicator.className = 'text-sm font-bold px-3 py-1 rounded-full bg-cyan-100 border border-cyan-300 text-cyan-800 flex items-center gap-2 shadow-[0_0_10px_rgba(0,243,255,0.3)]';
+                modeIndicator.querySelector('span').classList.add('bg-cyan-500');
+                modeIndicator.querySelector('span').classList.remove('bg-fuchsia-500');
+            }
+
+            // Переключение экранов
+            setupScreen.classList.add('hidden');
+            activeScreen.classList.remove('hidden');
+            
+            // Показ первого блока
+            showCurrentChunk();
+
+            // Запуск таймера если авто
+            if (currentMode === 'auto') {
+                const ms = parseFloat(timerValue.value) * 1000;
+                autoIntervalId = setInterval(advanceText, ms);
+            }
+        });
+
+        // Сброс
+        resetBtn.addEventListener('click', stopAndReset);
+
+        // Обработчик клика/клавиатуры для ручного режима
+        document.addEventListener('keydown', (e) => {
+            if (!isPlaying) return;
+            // Игнорируем нажатия, если фокус на элементах управления
+            if (['INPUT', 'TEXTAREA', 'BUTTON'].includes(e.target.tagName)) return;
+            
+            if (currentMode === 'manual') {
+                advanceText();
+            }
+        });
+
+        displayArea.addEventListener('click', () => {
+            if (!isPlaying) return;
+            if (currentMode === 'manual') {
+                advanceText();
+            }
+        });
+
+        // Навигация кнопками Вперед/Назад
+        prevBtn.addEventListener('click', (e) => {
+            e.stopPropagation(); // Предотвращаем клик по displayArea
+            
+            // Если мы дошли до конца и экран показывает завершение, отматываем назад
+            if (!isPlaying && currentIndex >= wordsArray.length && wordsArray.length > 0) {
+                isPlaying = true;
+                currentIndex = Math.max(0, wordsArray.length - activeChunkSize);
+                
+                // Восстанавливаем индикатор
+                const dot = modeIndicator.querySelector('span');
+                if(dot && !dot.classList.contains('blink')) dot.classList.add('blink');
+                
+                if (currentMode === 'auto') {
+                    modeIndicatorText.innerText = `Авто-режим (${timerValue.value} сек)`;
+                    // Перезапускаем таймер, если он был остановлен
+                    if (!autoIntervalId) {
+                        const ms = parseFloat(timerValue.value) * 1000;
+                        autoIntervalId = setInterval(advanceText, ms);
+                    }
+                } else {
+                    modeIndicatorText.innerText = 'Нажмите любую клавишу или кликните';
+                }
+            } else if (isPlaying && currentIndex > 0) {
+                currentIndex -= activeChunkSize;
+                if (currentIndex < 0) currentIndex = 0;
+            } else {
+                return; // Дальше мотать некуда
+            }
+
+            showCurrentChunk();
+        });
+
+        nextBtn.addEventListener('click', (e) => {
+            e.stopPropagation(); // Предотвращаем двойной клик по displayArea
+            if (!isPlaying) return;
+            advanceText();
+        });
+
+        // --- Core Functions ---
+
+        function advanceText() {
+            if (currentIndex >= wordsArray.length) return; // Уже закончили
+
+            currentIndex += activeChunkSize;
+            
+            if (currentIndex >= wordsArray.length) {
+                // Достигли конца
+                showFinishScreen();
+                if (autoIntervalId) clearInterval(autoIntervalId);
+                isPlaying = false;
+            } else {
+                showCurrentChunk();
+            }
+        }
+
+        function showCurrentChunk() {
+            const chunk = wordsArray.slice(currentIndex, currentIndex + activeChunkSize).join(' ');
+            
+            // Сброс и перезапуск анимации
+            wordDisplay.classList.remove('text-animate');
+            void wordDisplay.offsetWidth; // trigger reflow
+            wordDisplay.innerText = chunk;
+            wordDisplay.classList.add('text-animate');
+
+            updateProgress(currentIndex, wordsArray.length);
+        }
+
+        function showFinishScreen() {
+            wordDisplay.classList.remove('text-animate');
+            wordDisplay.innerHTML = '<span class="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-600 drop-shadow-md">Отличная работа!<br>Диктант завершен.</span>';
+            updateProgress(wordsArray.length, wordsArray.length);
+            
+            const dot = modeIndicator.querySelector('span.blink');
+            if(dot) dot.classList.remove('blink');
+            modeIndicatorText.innerText = 'Завершено';
+        }
+
+        function updateProgress(current, total) {
+            // Если current больше total (в конце), берем total
+            const safeCurrent = Math.min(current, total);
+            const percentage = ((safeCurrent / total) * 100).toFixed(1);
+            
+            progressBar.style.width = `${percentage}%`;
+            percentText.innerText = `${percentage}%`;
+            wordsCountText.innerText = `(${safeCurrent} / ${total} слов)`;
+        }
+
+        function stopAndReset() {
+            isPlaying = false;
+            if (autoIntervalId) {
+                clearInterval(autoIntervalId);
+                autoIntervalId = null;
+            }
+            
+            activeScreen.classList.add('hidden');
+            setupScreen.classList.remove('hidden');
+            
+            wordDisplay.innerText = '';
+            progressBar.style.width = '0%';
+            percentText.innerText = '0.0%';
+            wordsCountText.innerText = '(0 / 0)';
+            
+            const dot = modeIndicator.querySelector('span');
+            if(dot && !dot.classList.contains('blink')) {
+                dot.classList.add('blink');
+            }
+        }
+    </script>
+</body>
+</html>
