@@ -4,6 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Лесная поляна | Сервер & Штучки-дрючки</title>
+
+  <!-- Фавикон с ёжиком через встроенный векторный SVG -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦔</text></svg>">
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -174,28 +178,42 @@
       Добро пожаловать в главное меню! Здесь ежи собирают грибы, бегают по сочной траве и делятся крутыми штуками.
     </p>
 
-    <div class="mt-8 flex flex-wrap justify-center gap-4 w-full max-w-2xl px-2">
-      <!-- Copy IP Button -->
+    <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4 w-full max-w-3xl px-2">
+      <!-- Большая зеленая кнопка слева -->
       <button id="copy-server-btn"
-        class="group relative flex-1 min-w-[260px] flex items-center justify-center gap-3 px-6 py-4 rounded-2xl bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-500 text-white font-bold text-base shadow-[0_10px_25px_rgba(16,185,129,0.35)] hover:shadow-[0_15px_30px_rgba(16,185,129,0.55)] hover:-translate-y-1 active:translate-y-0 transition-all duration-300 border border-emerald-300/40 overflow-hidden">
+        class="group relative h-full min-h-[110px] flex items-center justify-center gap-3 px-6 py-5 rounded-2xl bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-500 text-white font-bold text-lg shadow-[0_10px_25px_rgba(16,185,129,0.35)] hover:shadow-[0_15px_30px_rgba(16,185,129,0.55)] hover:-translate-y-1 active:translate-y-0 transition-all duration-300 border border-emerald-300/40 overflow-hidden text-center">
         <span class="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 pointer-events-none"></span>
-        <svg class="w-6 h-6 text-emerald-100 group-hover:rotate-12 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <svg class="w-7 h-7 text-emerald-100 group-hover:rotate-12 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
         </svg>
-        <span class="relative">Скопировать адрес сервера</span>
-        <span class="text-xs bg-emerald-800/80 px-2 py-0.5 rounded-md text-emerald-200 ml-1">IP</span>
+        <span class="relative leading-tight">Скопировать адрес сервера</span>
+        <span class="text-xs bg-emerald-800/80 px-2.5 py-1 rounded-md text-emerald-200 shrink-0">IP</span>
       </button>
 
-      <!-- Download Mods Button -->
-      <a href="https://5d99e5d58a2.vps.myjino.ru/mods/" target="_blank" rel="noopener noreferrer"
-        class="group relative flex-1 min-w-[260px] flex items-center justify-center gap-3 px-6 py-4 rounded-2xl bg-gradient-to-r from-amber-600 via-orange-500 to-yellow-500 text-white font-bold text-base shadow-[0_10px_25px_rgba(245,158,11,0.3)] hover:shadow-[0_15px_30px_rgba(245,158,11,0.5)] hover:-translate-y-1 active:translate-y-0 transition-all duration-300 border border-amber-300/40 overflow-hidden">
-        <span class="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 pointer-events-none"></span>
-        <svg class="w-6 h-6 text-amber-100 group-hover:translate-y-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
-        </svg>
-        <span class="relative">Скачать моды для входа</span>
-        <span class="text-xs bg-amber-800/80 px-2 py-0.5 rounded-md text-amber-200 ml-1">ZIP / MODS</span>
-      </a>
+      <!-- Две оранжевые кнопки справа друг под другом -->
+      <div class="flex flex-col gap-3">
+        <!-- Кнопка 1.7.10 (сверху) -->
+        <a href="https://5d99e5d58a2.vps.myjino.ru/mods/" target="_blank" rel="noopener noreferrer"
+          class="group relative flex-1 flex items-center justify-center gap-3 px-5 py-3 rounded-2xl bg-gradient-to-r from-amber-600 via-orange-500 to-yellow-500 text-white font-bold text-sm sm:text-base shadow-[0_8px_20px_rgba(245,158,11,0.25)] hover:shadow-[0_12px_25px_rgba(245,158,11,0.45)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 border border-amber-300/40 overflow-hidden">
+          <span class="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 pointer-events-none"></span>
+          <svg class="w-5 h-5 text-amber-100 group-hover:translate-y-0.5 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+          </svg>
+          <span class="relative">Скачать моды для входа 1.7.10</span>
+          <span class="text-[11px] bg-amber-800/80 px-2 py-0.5 rounded-md text-amber-200 shrink-0">ZIP</span>
+        </a>
+
+        <!-- Кнопка 1.20.1 (снизу) -->
+        <a href="https://5d99e5d58a2.vps.myjino.ru/mods_1_20_1/" target="_blank" rel="noopener noreferrer"
+          class="group relative flex-1 flex items-center justify-center gap-3 px-5 py-3 rounded-2xl bg-gradient-to-r from-amber-600 via-orange-500 to-yellow-500 text-white font-bold text-sm sm:text-base shadow-[0_8px_20px_rgba(245,158,11,0.25)] hover:shadow-[0_12px_25px_rgba(245,158,11,0.45)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 border border-amber-300/40 overflow-hidden">
+          <span class="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 pointer-events-none"></span>
+          <svg class="w-5 h-5 text-amber-100 group-hover:translate-y-0.5 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+          </svg>
+          <span class="relative">Скачать моды для входа 1.20.1</span>
+          <span class="text-[11px] bg-amber-800/80 px-2 py-0.5 rounded-md text-amber-200 shrink-0">ZIP</span>
+        </a>
+      </div>
     </div>
   </header>
 
